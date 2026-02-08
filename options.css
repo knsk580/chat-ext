@@ -1,0 +1,159 @@
+:root {
+  --blue: #1976d2;
+  --blue-dark: #0f5aa8;
+  --gray-50: #f7f9fc;
+  --gray-100: #eff2f6;
+  --gray-200: #e0e7f0;
+  --gray-500: #6b7280;
+  --text: #1f2937;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+  background: var(--gray-50);
+  color: var(--text);
+}
+
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px 24px 48px 24px;
+}
+
+.page-header h1 {
+  font-size: 26px;
+  margin: 0 0 8px 0;
+  color: var(--blue-dark);
+}
+
+.page-header p {
+  margin: 0 0 24px 0;
+  color: var(--gray-500);
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  margin-bottom: 24px;
+  border: 1px solid var(--gray-100);
+}
+
+.card h2 {
+  margin: 0 0 16px 0;
+  font-size: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.field input[type="text"],
+.field input[type="password"],
+.field textarea {
+  border-radius: 10px;
+  border: 1px solid var(--gray-200);
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.15);
+}
+
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--gray-500);
+}
+
+.checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.context-item {
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--gray-50);
+  border: 1px solid var(--gray-100);
+}
+
+.context-item input {
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+button.primary {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+button.primary:hover {
+  background: var(--blue-dark);
+}
+
+button.secondary {
+  background: var(--gray-100);
+  color: var(--blue-dark);
+}
+
+button.secondary:hover {
+  background: var(--gray-200);
+}
+
+
+#status {
+  font-size: 13px;
+  color: var(--blue-dark);
+}
+
+@media (max-width: 720px) {
+  .context-item {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SalesBot 設定</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="page-header">
+        <h1>SalesBot 設定</h1>
+        <p>
+          チャット送信時に参照する画面情報と、OpenAI APIの設定を管理します。
+        </p>
+      </header>
+
+      <section class="card">
+        <h2>OpenAI API</h2>
+        <p class="hint">
+          APIキーとモデルは固定設定です。システムプロンプトのみ変更できます。
+        </p>
+        <div class="field">
+          <label for="system-prompt">システムプロンプト</label>
+          <textarea id="system-prompt" rows="4"></textarea>
+        </div>
+        <div class="field checkbox">
+          <input id="store-conversation" type="checkbox" />
+          <label for="store-conversation">OpenAI側に会話を保存する</label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>画面参照項目 (XPath)</h2>
+        <div id="context-list" class="list"></div>
+        <button id="add-item" class="secondary" type="button">項目を追加</button>
+      </section>
+
+      <div class="actions">
+        <button id="save" class="primary" type="button">保存</button>
+        <span id="status" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>

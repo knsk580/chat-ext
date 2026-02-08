@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Sales SaaS Chatbot",
+  "version": "0.1.0",
+  "description": "Sales management SaaS chat sidebar that can reference on-screen data.",
+  "action": {
+    "default_title": "SalesBot"
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["https://api.openai.com/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-script.js"],
+      "css": ["content-style.css"]
+    }
+  ],
+  "options_page": "options.html",
+  "commands": {
+    "toggle-chat": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Toggle SalesBot sidebar"
+    }
+  }
+}

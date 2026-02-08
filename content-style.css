@@ -1,0 +1,211 @@
+#salesbot-root {
+  --sb-blue: #1976d2;
+  --sb-blue-dark: #0f5aa8;
+  --sb-gray-100: #f4f6f9;
+  --sb-gray-200: #e3e8ef;
+  --sb-gray-500: #6b7280;
+  --sb-text: #1f2937;
+  --sb-width: 360px;
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 0;
+  z-index: 2147483646;
+  overflow: visible;
+  pointer-events: none;
+  font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+  color: var(--sb-text);
+}
+
+#salesbot-root * {
+  box-sizing: border-box;
+}
+
+#salesbot-root .sb-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: var(--sb-width);
+  background: var(--sb-gray-100);
+  border-left: 1px solid var(--sb-gray-200);
+  box-shadow: -12px 0 28px rgba(15, 23, 42, 0.18);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(0);
+  transition: transform 0.18s ease;
+  pointer-events: auto;
+}
+
+#salesbot-root.sb-collapsed .sb-panel {
+  transform: translateX(100%);
+}
+
+#salesbot-root .sb-resizer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 6px;
+  cursor: col-resize;
+  background: transparent;
+}
+
+#salesbot-root .sb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--sb-gray-200);
+}
+
+#salesbot-root .sb-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--sb-blue-dark);
+}
+
+#salesbot-root .sb-actions {
+  display: flex;
+  gap: 8px;
+}
+
+#salesbot-root .sb-icon-btn {
+  border: none;
+  background: var(--sb-gray-100);
+  color: var(--sb-blue-dark);
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+#salesbot-root .sb-icon-btn:hover {
+  background: var(--sb-gray-200);
+}
+
+#salesbot-root .sb-messages {
+  flex: 1;
+  padding: 12px 14px 0 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#salesbot-root .sb-message {
+  max-width: 88%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  line-height: 1.5;
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+#salesbot-root .sb-message.sb-user {
+  align-self: flex-end;
+  background: var(--sb-blue);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+#salesbot-root .sb-message.sb-assistant {
+  align-self: flex-start;
+  background: #ffffff;
+  color: var(--sb-text);
+  border-bottom-left-radius: 4px;
+}
+
+#salesbot-root .sb-message.sb-system {
+  align-self: center;
+  background: #eef2f7;
+  color: var(--sb-gray-500);
+  box-shadow: none;
+  font-size: 12px;
+}
+
+#salesbot-root .sb-input {
+  padding: 12px 14px 14px 14px;
+  border-top: 1px solid var(--sb-gray-200);
+  background: #ffffff;
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+#salesbot-root .sb-textarea {
+  flex: 1;
+  resize: none;
+  border-radius: 10px;
+  border: 1px solid var(--sb-gray-200);
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  min-height: 40px;
+  max-height: 140px;
+  outline: none;
+}
+
+#salesbot-root .sb-textarea:focus {
+  border-color: var(--sb-blue);
+  box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+}
+
+#salesbot-root .sb-send {
+  border: none;
+  border-radius: 10px;
+  background: var(--sb-blue);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+#salesbot-root .sb-send:hover {
+  background: var(--sb-blue-dark);
+}
+
+#salesbot-root .sb-send:disabled {
+  background: #9bbce6;
+  cursor: default;
+}
+
+#salesbot-root .sb-tab {
+  position: absolute;
+  right: 0;
+  top: 45%;
+  transform: translate(0, -50%) rotate(-90deg);
+  transform-origin: right top;
+  background: var(--sb-blue);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px 12px 0 0;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.2);
+  display: none;
+  pointer-events: auto;
+}
+
+#salesbot-root.sb-collapsed .sb-tab {
+  display: inline-flex;
+}
+
+#salesbot-root .sb-footer-note {
+  padding: 6px 14px 12px 14px;
+  font-size: 11px;
+  color: var(--sb-gray-500);
+}
